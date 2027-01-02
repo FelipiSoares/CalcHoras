@@ -270,8 +270,8 @@
       white-space: nowrap;
     }
 
-    .backup-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    .backup-grid .btn-tonal { padding: 10px 6px; font-size: 0.78rem; flex-direction: column; border-radius: var(--radius-md); }
+    .backup-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .backup-grid .btn-tonal { padding: 11px 8px; font-size: 0.8rem; border-radius: var(--radius-md); }
 
     /* Calculadora */
     .calc-row { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
@@ -593,13 +593,22 @@
                 <polyline points="7 10 12 15 17 10"></polyline>
                 <line x1="12" y1="15" x2="12" y2="3"></line>
               </svg>
-              Backup Offline
+              Backup &amp; App
             </div>
           </div>
           <div class="backup-grid">
             <button type="button" class="btn-tonal" id="btnExportJSON">Exportar JSON</button>
             <button type="button" class="btn-tonal" id="btnExportCSV">Exportar CSV</button>
             <button type="button" class="btn-tonal" id="btnImportJSON">Importar JSON</button>
+            <button type="button" class="btn-tonal" id="btnForceUpdate" title="Limpa o cache e recarrega a versão mais recente sem apagar seus registros">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="23 4 23 10 17 10"></polyline>
+                <polyline points="1 20 1 14 7 14"></polyline>
+                <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10"></path>
+                <path d="M20.49 15a9 9 0 0 1-14.85 3.36L1 14"></path>
+              </svg>
+              Atualizar app
+            </button>
           </div>
           <input type="file" id="importFileInput" accept=".json,application/json" style="display: none;">
         </div>
@@ -680,6 +689,57 @@
       const STORAGE_KEY_HISTORY = 'calchoras_history_v1';
       const STORAGE_KEY_THEME = 'calchoras_theme_v1';
       const monthFilterEl = document.getElementById('monthFilter');
+
+      /* Service Worker v2 via Blob URL:
+         - Limpa automaticamente caches antigos no evento activate
+         - Usa network-first para o HTML (pega atualizações no GitHub Pages quando online e cai para cache offline) */
+      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.protocol === 'http:')) {
+        try {
+          const swCode = `
+            const CACHE_NAME = 'calchoras-offline-v2';
+            self.addEventListener('install', () => {
+              self.skipWaiting();
+            });
+            self.addEventListener('activate', (e) => {
+              e.waitUntil(
+                caches.keys()
+                  .then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))
+                  .then(() => self.clients.claim())
+              );
+            });
+            self.addEventListener('fetch', (e) => {
+              if (e.request.method !== 'GET') return;
+              const isHtml = e.request.mode === 'navigate' || (e.request.headers.get('accept') || '').includes('text/html');
+              if (isHtml) {
+                e.respondWith(
+                  fetch(e.request, { cache: 'no-store' })
+                    .then((res) => {
+                      const clone = res.clone();
+                      caches.open(CACHE_NAME).then((cache) => cache.put(e.request, clone).catch(() => {}));
+                      return res;
+                    })
+                    .catch(() => caches.match(e.request))
+                );
+                return;
+              }
+              e.respondWith(
+                caches.match(e.request).then((cached) => {
+                  return cached || fetch(e.request).then((res) => {
+                    const clone = res.clone();
+                    caches.open(CACHE_NAME).then((cache) => cache.put(e.request, clone).catch(() => {}));
+                    return res;
+                  }).catch(() => cached);
+                })
+              );
+            });
+          `;
+          const blob = new Blob([swCode], { type: 'application/javascript' });
+          const swUrl = URL.createObjectURL(blob);
+          navigator.serviceWorker.register(swUrl).catch(() => {});
+        } catch (err) {
+          // Silencioso em ambientes file:// ou restritos
+        }
+      }
 
       /* Utilitários de UI */
       function showToast(msg) {
@@ -1169,6 +1229,27 @@
         reader.readAsText(file, 'utf-8');
       });
 
+      /* Botão Atualizar app: limpa apenas caches do SW e recarrega da rede sem apagar localStorage */
+      document.getElementById('btnForceUpdate').addEventListener('click', async () => {
+        showToast('Atualizando aplicativo...');
+        try {
+          if ('caches' in window) {
+            const keys = await caches.keys();
+            await Promise.all(keys.map(k => caches.delete(k)));
+          }
+          if ('serviceWorker' in navigator) {
+            const regs = await navigator.serviceWorker.getRegistrations();
+            await Promise.all(regs.map(r => r.unregister()));
+          }
+        } catch (err) {
+          // Mesmo se algum passo falhar, tenta recarregar
+        }
+        const url = new URL(window.location.href);
+        url.searchParams.set('v', String(Date.now()));
+        window.location.replace(url.toString());
+      });
+
+      /* Inicialização */
       calculatePonto();
       renderCalcRows();
       calculateSum();
