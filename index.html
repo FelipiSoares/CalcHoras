@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="pt-BR" data-theme="dark">
 <head>
@@ -12,6 +13,7 @@
   <!-- Web App Manifest inline via Data URI -->
   <link rel="manifest" id="manifestLink" href='data:application/manifest+json;charset=utf-8,{"name":"CalcHoras - Calculadora de Horas","short_name":"CalcHoras","start_url":".","display":"standalone","background_color":"#0f0f13","theme_color":"#6750a4","description":"Calculadora de ponto, horas trabalhadas e banco de horas offline-first."}'>
   <style>
+    /* Variáveis de layout e temas Material Design 3 */
     :root {
       --font-sans: 'Roboto', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       --radius-sm: 12px;
@@ -87,6 +89,7 @@
       background-color: var(--bg-app);
     }
 
+    /* Cabeçalho fixo */
     .top-bar {
       position: sticky;
       top: 0;
@@ -133,6 +136,7 @@
     }
     .icon-btn:active { transform: scale(0.93); }
 
+    /* Área principal e abas */
     .main-content { flex: 1; padding: 16px 16px calc(var(--nav-height) + 28px); }
     .tab-panel { display: none; animation: fadeSlide 0.22s ease-out; }
     .tab-panel.active { display: block; }
@@ -142,6 +146,7 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
+    /* Cards e Hero de resumo */
     .card {
       background-color: var(--bg-surface);
       border: 1px solid var(--border);
@@ -174,9 +179,10 @@
 
     .text-success { color: var(--success) !important; }
     .text-danger { color: var(--danger) !important; }
-    .badge-success { background: var(--success-bg); color: var(--success); padding: 4px 10px; border-radius: var(--radius-full); font-size: 0.78rem; font-weight: 700; }
-    .badge-danger { background: var(--danger-bg); color: var(--danger); padding: 4px 10px; border-radius: var(--radius-full); font-size: 0.78rem; font-weight: 700; }
+    .badge-success { background: var(--success-bg); color: var(--success); padding: 4px 10px; border-radius: var(--radius-full); font-size: 0.78rem; font-weight: 700; white-space: nowrap; }
+    .badge-danger { background: var(--danger-bg); color: var(--danger); padding: 4px 10px; border-radius: var(--radius-full); font-size: 0.78rem; font-weight: 700; white-space: nowrap; }
 
+    /* Campos e inputs */
     .time-row { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
     .time-row:last-child { margin-bottom: 0; }
     .time-label-group { flex: 1; min-width: 110px; }
@@ -198,6 +204,7 @@
     }
     .input-field:focus { border-color: var(--primary); background-color: var(--bg-surface-3); }
     input[type="time"].input-field { width: 118px; text-align: center; padding: 10px 6px; }
+    select.input-field { font-size: 0.85rem; padding: 8px 12px; }
 
     .btn-now {
       border: 1px solid var(--border);
@@ -213,6 +220,7 @@
     }
     .btn-now:active { transform: scale(0.95); background-color: var(--primary-container); }
 
+    /* Chips e Switch */
     .chip-group { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
     .chip {
       padding: 7px 14px;
@@ -235,6 +243,7 @@
     .switch input:checked + .slider { background-color: var(--primary); border-color: var(--primary); }
     .switch input:checked + .slider::before { transform: translateX(20px); background-color: var(--on-primary); }
 
+    /* Botões */
     .btn-primary {
       width: 100%; border: none; border-radius: var(--radius-full);
       background-color: var(--primary); color: var(--on-primary);
@@ -258,11 +267,13 @@
       background-color: transparent; color: var(--danger);
       padding: 8px 14px; font-size: 0.8rem; font-weight: 600;
       cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+      white-space: nowrap;
     }
 
     .backup-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .backup-grid .btn-tonal { padding: 10px 6px; font-size: 0.78rem; flex-direction: column; border-radius: var(--radius-md); }
 
+    /* Calculadora */
     .calc-row { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
     .op-toggle {
       width: 44px; height: 44px; border-radius: var(--radius-sm);
@@ -283,9 +294,33 @@
     }
     .btn-remove:hover { color: var(--danger); background: var(--danger-bg); }
 
+    /* Histórico agrupado por mês */
+    .month-group {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      margin-bottom: 12px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .month-summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background-color: var(--bg-surface-2);
+    }
+    .month-summary::-webkit-details-marker { display: none; }
+    .month-title { font-size: 0.95rem; font-weight: 700; text-transform: capitalize; }
+    .month-meta { font-size: 0.75rem; color: var(--text-secondary); margin-top: 2px; font-variant-numeric: tabular-nums; }
+    .month-items { padding: 12px 12px 4px; }
+
     .history-item {
-      background-color: var(--bg-surface); border: 1px solid var(--border);
-      border-radius: var(--radius-md); padding: 14px; margin-bottom: 10px;
+      background-color: var(--bg-app); border: 1px solid var(--border);
+      border-radius: var(--radius-md); padding: 13px; margin-bottom: 10px;
       display: flex; flex-direction: column; gap: 8px;
     }
     .history-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
@@ -298,6 +333,7 @@
     .empty-state { text-align: center; padding: 36px 20px; color: var(--text-muted); }
     .empty-state svg { margin-bottom: 10px; opacity: 0.5; }
 
+    /* Navegação inferior */
     .bottom-nav {
       position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
       width: 100%; max-width: 540px; height: var(--nav-height);
@@ -318,6 +354,7 @@
     .nav-item.active { color: var(--text-primary); }
     .nav-item.active .nav-pill { background-color: var(--primary-container); color: var(--on-primary-container); }
 
+    /* Toast / Snackbar e Modal */
     .snackbar {
       position: fixed; bottom: calc(var(--nav-height) + 16px); left: 50%;
       transform: translateX(-50%) translateY(20px);
@@ -329,7 +366,6 @@
     }
     .snackbar.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-    /* Modal de confirmação (sem usar confirm/alert) */
     .modal-backdrop {
       position: fixed; inset: 0; background: rgba(0, 0, 0, 0.55);
       display: none; align-items: center; justify-content: center; padding: 20px; z-index: 60;
@@ -347,7 +383,7 @@
 </head>
 <body>
   <div class="app-shell">
-    <!-- TOP APP BAR -->
+    <!-- Cabeçalho fixo -->
     <header class="top-bar">
       <div class="top-bar-title">
         <div class="app-logo" aria-hidden="true">
@@ -370,9 +406,7 @@
       </button>
     </header>
 
-    <!-- CONTEÚDO PRINCIPAL -->
     <main class="main-content">
-
       <!-- ABA 1: PONTO -->
       <section id="tab-ponto" class="tab-panel active">
         <div class="summary-hero">
@@ -537,7 +571,7 @@
       <!-- ABA 3: HISTÓRICO & BACKUP -->
       <section id="tab-hist" class="tab-panel">
         <div class="summary-hero">
-          <div class="hero-label">Resumo do Histórico</div>
+          <div class="hero-label" id="histResumoLabel">Resumo Geral do Histórico</div>
           <div class="hero-value" id="histTotalHoras">00:00</div>
           <div class="hero-grid">
             <div class="hero-stat">
@@ -551,7 +585,6 @@
           </div>
         </div>
 
-        <!-- Backup Offline (JSON / CSV) -->
         <div class="card">
           <div class="card-header">
             <div class="card-title">
@@ -564,51 +597,28 @@
             </div>
           </div>
           <div class="backup-grid">
-            <button type="button" class="btn-tonal" id="btnExportJSON">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                <polyline points="7 10 12 15 17 10"></polyline>
-                <line x1="12" y1="15" x2="12" y2="3"></line>
-              </svg>
-              Exportar JSON
-            </button>
-            <button type="button" class="btn-tonal" id="btnExportCSV">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                <polyline points="14 2 14 8 20 8"></polyline>
-                <line x1="8" y1="13" x2="16" y2="13"></line>
-                <line x1="8" y1="17" x2="16" y2="17"></line>
-              </svg>
-              Exportar CSV
-            </button>
-            <button type="button" class="btn-tonal" id="btnImportJSON">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                <polyline points="17 8 12 3 7 8"></polyline>
-                <line x1="12" y1="3" x2="12" y2="15"></line>
-              </svg>
-              Importar JSON
-            </button>
+            <button type="button" class="btn-tonal" id="btnExportJSON">Exportar JSON</button>
+            <button type="button" class="btn-tonal" id="btnExportCSV">Exportar CSV</button>
+            <button type="button" class="btn-tonal" id="btnImportJSON">Importar JSON</button>
           </div>
           <input type="file" id="importFileInput" accept=".json,application/json" style="display: none;">
         </div>
 
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
-          <h2 style="font-size: 1rem; font-weight: 700;">Registros Salvos</h2>
-          <button type="button" class="btn-danger-outline" id="btnLimparHistorico">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="3 6 5 6 21 6"></polyline>
-              <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
-            </svg>
-            Limpar tudo
-          </button>
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; flex-wrap: wrap;">
+          <h2 style="font-size: 1rem; font-weight: 700;">Registros por Mês</h2>
+          <div style="display: flex; align-items: center; gap: 8px; flex: 1; justify-content: flex-end; min-width: 210px;">
+            <select id="monthFilter" class="input-field" style="max-width: 190px;" aria-label="Filtrar por mês">
+              <option value="all">Todos os meses</option>
+            </select>
+            <button type="button" class="btn-danger-outline" id="btnLimparHistorico">Limpar tudo</button>
+          </div>
         </div>
 
         <div id="historyList"></div>
       </section>
     </main>
 
-    <!-- NAVEGAÇÃO INFERIOR -->
+    <!-- Navegação inferior -->
     <nav class="bottom-nav" aria-label="Navegação principal">
       <button class="nav-item active" data-tab="ponto" data-subtitle="Jornada Diária • Offline">
         <span class="nav-pill">
@@ -648,7 +658,7 @@
     </nav>
   </div>
 
-  <!-- MODAL DE CONFIRMAÇÃO -->
+  <!-- Modal de confirmação (substitui confirm/alert) -->
   <div id="confirmModal" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="modal-box">
       <div class="modal-title" id="confirmTitle">Confirmar</div>
@@ -660,7 +670,7 @@
     </div>
   </div>
 
-  <!-- SNACKBAR -->
+  <!-- Snackbar / Toast -->
   <div id="snackbar" class="snackbar" role="status" aria-live="polite"></div>
 
   <script>
@@ -669,43 +679,9 @@
 
       const STORAGE_KEY_HISTORY = 'calchoras_history_v1';
       const STORAGE_KEY_THEME = 'calchoras_theme_v1';
+      const monthFilterEl = document.getElementById('monthFilter');
 
-      /* Registro inline de Service Worker via Blob URL (funciona quando servido por HTTP/HTTPS) */
-      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.protocol === 'http:')) {
-        try {
-          const swCode = `
-            const CACHE_NAME = 'calchoras-offline-v1';
-            self.addEventListener('install', (e) => {
-              e.waitUntil(
-                caches.open(CACHE_NAME).then((cache) => cache.addAll([self.location.href]).catch(() => {}))
-              );
-              self.skipWaiting();
-            });
-            self.addEventListener('activate', (e) => {
-              e.waitUntil(self.clients.claim());
-            });
-            self.addEventListener('fetch', (e) => {
-              if (e.request.method !== 'GET') return;
-              e.respondWith(
-                caches.match(e.request).then((cached) => {
-                  return cached || fetch(e.request).then((res) => {
-                    const clone = res.clone();
-                    caches.open(CACHE_NAME).then((cache) => cache.put(e.request, clone).catch(() => {}));
-                    return res;
-                  }).catch(() => cached);
-                })
-              );
-            });
-          `;
-          const blob = new Blob([swCode], { type: 'application/javascript' });
-          const swUrl = URL.createObjectURL(blob);
-          navigator.serviceWorker.register(swUrl).catch(() => {});
-        } catch (err) {
-          // Silencioso em file:// ou navegadores restritos
-        }
-      }
-
-      /* Utilitários */
+      /* Utilitários de UI */
       function showToast(msg) {
         const el = document.getElementById('snackbar');
         el.textContent = msg;
@@ -719,18 +695,14 @@
         document.getElementById('confirmTitle').textContent = title;
         document.getElementById('confirmDesc').textContent = desc;
         modal.classList.add('open');
-
         const cancelBtn = document.getElementById('confirmCancel');
         const okBtn = document.getElementById('confirmOk');
-        const close = () => {
-          modal.classList.remove('open');
-          cancelBtn.onclick = null;
-          okBtn.onclick = null;
-        };
+        const close = () => { modal.classList.remove('open'); cancelBtn.onclick = null; okBtn.onclick = null; };
         cancelBtn.onclick = close;
         okBtn.onclick = () => { close(); onConfirm(); };
       }
 
+      /* Utilitários de tempo, data e sanitização */
       function timeToMinutes(str) {
         if (!str || !str.includes(':')) return null;
         const [h, m] = str.split(':').map(Number);
@@ -739,8 +711,9 @@
       }
 
       function minutesToTime(totalMinutes, withSign = false) {
-        const sign = totalMinutes < 0 ? '-' : (withSign && totalMinutes > 0 ? '+' : '');
-        const abs = Math.abs(Math.round(totalMinutes));
+        const safe = Number.isFinite(totalMinutes) ? totalMinutes : 0;
+        const sign = safe < 0 ? '-' : (withSign && safe > 0 ? '+' : '');
+        const abs = Math.abs(Math.round(safe));
         return `${sign}${String(Math.floor(abs / 60)).padStart(2, '0')}:${String(abs % 60).padStart(2, '0')}`;
       }
 
@@ -760,6 +733,26 @@
         return `${d}/${m}/${y}`;
       }
 
+      function getMonthKey(iso) {
+        return (iso && /^\d{4}-\d{2}/.test(iso)) ? iso.slice(0, 7) : 'sem-data';
+      }
+
+      function formatMonthLabel(monthKey) {
+        if (monthKey === 'sem-data') return 'Sem data';
+        const [y, m] = monthKey.split('-').map(Number);
+        return new Date(Date.UTC(y, m - 1, 1)).toLocaleDateString('pt-BR', {
+          month: 'long',
+          year: 'numeric',
+          timeZone: 'UTC'
+        });
+      }
+
+      function escapeHtml(str) {
+        return String(str ?? '').replace(/[&<>"']/g, (c) => ({
+          '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        }[c]));
+      }
+
       function downloadFile(content, filename, mimeType) {
         const blob = new Blob([content], { type: mimeType });
         const url = URL.createObjectURL(blob);
@@ -768,13 +761,10 @@
         a.download = filename;
         document.body.appendChild(a);
         a.click();
-        setTimeout(() => {
-          document.body.removeChild(a);
-          URL.revokeObjectURL(url);
-        }, 150);
+        setTimeout(() => { document.body.removeChild(a); URL.revokeObjectURL(url); }, 150);
       }
 
-      /* Tema */
+      /* Tema claro / escuro */
       const htmlEl = document.documentElement;
       const themeIcon = document.getElementById('themeIcon');
       const metaThemeColor = document.getElementById('metaThemeColor');
@@ -822,7 +812,6 @@
       const metaCustomEl = document.getElementById('metaCustom');
       const pontoDataEl = document.getElementById('pontoData');
       const pontoObsEl = document.getElementById('pontoObs');
-
       const pontoTotalEl = document.getElementById('pontoTotal');
       const pontoIntervaloEl = document.getElementById('pontoIntervalo');
       const pontoSaldoEl = document.getElementById('pontoSaldo');
@@ -844,9 +833,7 @@
         const ar = timeToMinutes(almocoRetornoEl.value);
         const s = timeToMinutes(saidaEl.value);
 
-        let worked = 0;
-        let interval = 0;
-
+        let worked = 0, interval = 0;
         if (e !== null && as !== null && ar !== null && s !== null) {
           worked = getDiffMinutes(e, as, allowOvernight) + getDiffMinutes(ar, s, allowOvernight);
           interval = getDiffMinutes(as, ar, allowOvernight);
@@ -857,9 +844,8 @@
             worked -= interval;
           }
         }
-
-        if (worked < 0) worked = 0;
-        if (interval < 0) interval = 0;
+        worked = Math.max(0, worked);
+        interval = Math.max(0, interval);
         const saldo = worked - selectedMetaMinutes;
 
         pontoTotalEl.textContent = minutesToTime(worked);
@@ -886,10 +872,7 @@
       });
 
       document.getElementById('btnLimparPonto').addEventListener('click', () => {
-        entradaEl.value = '';
-        almocoSaidaEl.value = '';
-        almocoRetornoEl.value = '';
-        saidaEl.value = '';
+        entradaEl.value = ''; almocoSaidaEl.value = ''; almocoRetornoEl.value = ''; saidaEl.value = '';
         calculatePonto();
         showToast('Horários limpos');
       });
@@ -917,14 +900,12 @@
 
       document.getElementById('btnSalvarPonto').addEventListener('click', () => {
         const { worked, interval, saldo } = calculatePonto();
-        if (worked <= 0) {
-          showToast('Preencha ao menos Entrada e Saída para salvar.');
-          return;
-        }
+        if (worked <= 0) { showToast('Preencha ao menos Entrada e Saída para salvar.'); return; }
         const history = loadHistory();
+        const dateVal = pontoDataEl.value || getTodayISO();
         history.unshift({
           id: Date.now(),
-          date: pontoDataEl.value || getTodayISO(),
+          date: dateVal,
           entrada: entradaEl.value || '--:--',
           almocoSaida: almocoSaidaEl.value || '--:--',
           almocoRetorno: almocoRetornoEl.value || '--:--',
@@ -935,6 +916,7 @@
         });
         saveHistory(history);
         pontoObsEl.value = '';
+        monthFilterEl.value = getMonthKey(dateVal);
         showToast('Registro salvo no Histórico!');
       });
 
@@ -944,11 +926,7 @@
       const calcDecimalEl = document.getElementById('calcDecimal');
       const calcValorTotalEl = document.getElementById('calcValorTotal');
       const valorHoraEl = document.getElementById('valorHora');
-
-      let calcRows = [
-        { id: 1, op: '+', h: 2, m: 30 },
-        { id: 2, op: '+', h: 1, m: 45 }
-      ];
+      let calcRows = [{ id: 1, op: '+', h: 2, m: 30 }, { id: 2, op: '+', h: 1, m: 45 }];
       let nextCalcId = 3;
 
       function renderCalcRows() {
@@ -963,36 +941,15 @@
               <span class="hhmm-sep">:</span>
               <input type="number" min="0" max="59" class="input-field calc-m" value="${String(row.m).padStart(2, '0')}" aria-label="Minutos">
             </div>
-            <button type="button" class="btn-remove" title="Remover linha" aria-label="Remover linha">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="18" y1="6" x2="6" y2="18"></line>
-                <line x1="6" y1="6" x2="18" y2="18"></line>
-              </svg>
-            </button>
+            <button type="button" class="btn-remove" title="Remover linha" aria-label="Remover linha">✕</button>
           `;
-          div.querySelector('.op-toggle').addEventListener('click', () => {
-            row.op = row.op === '+' ? '-' : '+';
-            renderCalcRows();
-            calculateSum();
-          });
-          div.querySelector('.calc-h').addEventListener('input', (e) => {
-            row.h = Math.max(0, parseInt(e.target.value || '0', 10));
-            calculateSum();
-          });
-          div.querySelector('.calc-m').addEventListener('input', (e) => {
-            let val = Math.max(0, parseInt(e.target.value || '0', 10));
-            if (val > 59) val = 59;
-            row.m = val;
-            calculateSum();
-          });
+          div.querySelector('.op-toggle').addEventListener('click', () => { row.op = row.op === '+' ? '-' : '+'; renderCalcRows(); calculateSum(); });
+          div.querySelector('.calc-h').addEventListener('input', (e) => { row.h = Math.max(0, parseInt(e.target.value || '0', 10)); calculateSum(); });
+          div.querySelector('.calc-m').addEventListener('input', (e) => { let v = Math.max(0, parseInt(e.target.value || '0', 10)); if (v > 59) v = 59; row.m = v; calculateSum(); });
           div.querySelector('.btn-remove').addEventListener('click', () => {
-            if (calcRows.length === 1) {
-              row.h = 0; row.m = 0; row.op = '+';
-            } else {
-              calcRows = calcRows.filter(r => r.id !== row.id);
-            }
-            renderCalcRows();
-            calculateSum();
+            if (calcRows.length === 1) { row.h = 0; row.m = 0; row.op = '+'; }
+            else calcRows = calcRows.filter(r => r.id !== row.id);
+            renderCalcRows(); calculateSum();
           });
           calcRowsContainer.appendChild(div);
         });
@@ -1000,10 +957,7 @@
 
       function calculateSum() {
         let totalMinutes = 0;
-        calcRows.forEach(r => {
-          const mins = (r.h * 60) + r.m;
-          totalMinutes += r.op === '+' ? mins : -mins;
-        });
+        calcRows.forEach(r => { totalMinutes += (r.op === '+' ? 1 : -1) * (r.h * 60 + r.m); });
         calcTotalEl.textContent = minutesToTime(totalMinutes);
         calcTotalEl.classList.toggle('text-danger', totalMinutes < 0);
         const decimal = totalMinutes / 60;
@@ -1012,107 +966,157 @@
         calcValorTotalEl.textContent = (decimal * rate).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
       }
 
-      document.getElementById('btnAddCalcRow').addEventListener('click', () => {
-        calcRows.push({ id: nextCalcId++, op: '+', h: 0, m: 0 });
-        renderCalcRows();
-        calculateSum();
-      });
-      document.getElementById('btnLimparCalc').addEventListener('click', () => {
-        calcRows = [{ id: nextCalcId++, op: '+', h: 0, m: 0 }];
-        valorHoraEl.value = '';
-        renderCalcRows();
-        calculateSum();
-        showToast('Calculadora zerada');
-      });
+      document.getElementById('btnAddCalcRow').addEventListener('click', () => { calcRows.push({ id: nextCalcId++, op: '+', h: 0, m: 0 }); renderCalcRows(); calculateSum(); });
+      document.getElementById('btnLimparCalc').addEventListener('click', () => { calcRows = [{ id: nextCalcId++, op: '+', h: 0, m: 0 }]; valorHoraEl.value = ''; renderCalcRows(); calculateSum(); showToast('Calculadora zerada'); });
       valorHoraEl.addEventListener('input', calculateSum);
 
-      /* ABA 3: HISTÓRICO & BACKUP */
+      /* ABA 3: HISTÓRICO AGRUPADO POR MÊS */
+      function normalizeRecords(records) {
+        return records
+          .filter(r => r && typeof r === 'object')
+          .map((r, i) => ({
+            id: r.id ?? `${Date.now()}-${i}`,
+            date: typeof r.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(r.date) ? r.date : getTodayISO(),
+            entrada: typeof r.entrada === 'string' ? r.entrada : '--:--',
+            almocoSaida: typeof r.almocoSaida === 'string' ? r.almocoSaida : '--:--',
+            almocoRetorno: typeof r.almocoRetorno === 'string' ? r.almocoRetorno : '--:--',
+            saida: typeof r.saida === 'string' ? r.saida : '--:--',
+            interval: Number.isFinite(Number(r.interval)) ? Number(r.interval) : 0,
+            worked: Number.isFinite(Number(r.worked)) ? Number(r.worked) : 0,
+            saldo: Number.isFinite(Number(r.saldo)) ? Number(r.saldo) : 0,
+            meta: Number.isFinite(Number(r.meta)) ? Number(r.meta) : 480,
+            obs: typeof r.obs === 'string' ? r.obs.slice(0, 200) : ''
+          }));
+      }
+
       function loadHistory() {
         try {
           const raw = localStorage.getItem(STORAGE_KEY_HISTORY);
           const parsed = raw ? JSON.parse(raw) : [];
-          return Array.isArray(parsed) ? parsed : [];
+          return Array.isArray(parsed) ? normalizeRecords(parsed) : [];
         } catch (e) { return []; }
       }
 
       function saveHistory(list) {
-        try {
-          localStorage.setItem(STORAGE_KEY_HISTORY, JSON.stringify(list));
-        } catch (e) {
-          showToast('Erro ao salvar no armazenamento local.');
-        }
+        try { localStorage.setItem(STORAGE_KEY_HISTORY, JSON.stringify(list)); }
+        catch (e) { showToast('Erro ao salvar no armazenamento local.'); }
+      }
+
+      function getFilteredHistory() {
+        const list = loadHistory();
+        const selected = monthFilterEl.value || 'all';
+        return selected === 'all' ? list : list.filter(r => getMonthKey(r.date) === selected);
+      }
+
+      function syncMonthFilter(allList) {
+        const current = monthFilterEl.value || 'all';
+        const keys = Array.from(new Set(allList.map(r => getMonthKey(r.date)))).sort((a, b) => b.localeCompare(a));
+        monthFilterEl.innerHTML = '<option value="all">Todos os meses</option>' +
+          keys.map(k => `<option value="${escapeHtml(k)}">${escapeHtml(formatMonthLabel(k))}</option>`).join('');
+        monthFilterEl.value = keys.includes(current) ? current : 'all';
       }
 
       function renderHistory() {
-        const list = loadHistory();
+        const allList = loadHistory();
+        syncMonthFilter(allList);
+        const filtered = getFilteredHistory();
+        const selectedMonth = monthFilterEl.value || 'all';
+
         const container = document.getElementById('historyList');
         let sumWorked = 0, sumSaldo = 0;
-        list.forEach(item => { sumWorked += item.worked || 0; sumSaldo += item.saldo || 0; });
+        filtered.forEach(item => { sumWorked += item.worked || 0; sumSaldo += item.saldo || 0; });
 
+        document.getElementById('histResumoLabel').textContent =
+          selectedMonth === 'all' ? 'Resumo Geral do Histórico' : `Resumo • ${formatMonthLabel(selectedMonth)}`;
         document.getElementById('histTotalHoras').textContent = minutesToTime(sumWorked);
-        document.getElementById('histCount').textContent = list.length;
+        document.getElementById('histCount').textContent = filtered.length;
         const saldoTotalEl = document.getElementById('histSaldoTotal');
         saldoTotalEl.textContent = minutesToTime(sumSaldo, true);
         saldoTotalEl.classList.remove('text-success', 'text-danger');
         if (sumSaldo > 0) saldoTotalEl.classList.add('text-success');
         else if (sumSaldo < 0) saldoTotalEl.classList.add('text-danger');
 
-        if (list.length === 0) {
+        if (filtered.length === 0) {
           container.innerHTML = `
             <div class="empty-state">
-              <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="9"></circle>
-                <polyline points="12 7 12 12 15 15"></polyline>
-              </svg>
-              <p>Nenhum registro salvo ainda.</p>
+              <p>Nenhum registro encontrado para este filtro.</p>
               <p style="font-size: 0.8rem; margin-top: 4px;">Salve sua jornada na aba "Ponto" ou importe um backup JSON.</p>
             </div>`;
           return;
         }
 
+        const groups = new Map();
+        filtered.forEach(item => {
+          const key = getMonthKey(item.date);
+          if (!groups.has(key)) groups.set(key, { key, items: [], worked: 0, saldo: 0 });
+          const g = groups.get(key);
+          g.items.push(item);
+          g.worked += item.worked || 0;
+          g.saldo += item.saldo || 0;
+        });
+
+        const sortedGroups = Array.from(groups.values()).sort((a, b) => b.key.localeCompare(a.key));
         container.innerHTML = '';
-        list.forEach(item => {
-          const card = document.createElement('div');
-          card.className = 'history-item';
-          const badgeClass = (item.saldo || 0) >= 0 ? 'badge-success' : 'badge-danger';
-          card.innerHTML = `
-            <div class="history-top">
-              <div class="history-date">${formatDateBR(item.date)}</div>
-              <div style="display:flex; align-items:center; gap:6px;">
-                <span class="${badgeClass}">${minutesToTime(item.saldo || 0, true)}</span>
-                <button class="btn-remove" data-del="${item.id}" title="Excluir registro" aria-label="Excluir registro">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <polyline points="3 6 5 6 21 6"></polyline>
-                    <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
-                  </svg>
-                </button>
+
+        sortedGroups.forEach((group, idx) => {
+          const details = document.createElement('details');
+          details.className = 'month-group';
+          details.open = selectedMonth !== 'all' || idx === 0;
+
+          const saldoClass = group.saldo >= 0 ? 'badge-success' : 'badge-danger';
+          const itemsHtml = group.items.map(item => {
+            const badgeClass = (item.saldo || 0) >= 0 ? 'badge-success' : 'badge-danger';
+            return `
+              <div class="history-item">
+                <div class="history-top">
+                  <div class="history-date">${escapeHtml(formatDateBR(item.date))}</div>
+                  <div style="display:flex; align-items:center; gap:6px;">
+                    <span class="${badgeClass}">${minutesToTime(item.saldo || 0, true)}</span>
+                    <button class="btn-remove" data-del="${escapeHtml(item.id)}" title="Excluir registro">✕</button>
+                  </div>
+                </div>
+                <div class="history-times">
+                  <span class="time-pill">E: ${escapeHtml(item.entrada)}</span>
+                  <span class="time-pill">SA: ${escapeHtml(item.almocoSaida)}</span>
+                  <span class="time-pill">RA: ${escapeHtml(item.almocoRetorno)}</span>
+                  <span class="time-pill">S: ${escapeHtml(item.saida)}</span>
+                </div>
+                ${item.obs ? `<div class="history-note">"${escapeHtml(item.obs)}"</div>` : ''}
+                <div class="history-footer">
+                  <span style="color: var(--text-secondary);">Total trabalhado</span>
+                  <strong>${minutesToTime(item.worked || 0)}</strong>
+                </div>
+              </div>`;
+          }).join('');
+
+          details.innerHTML = `
+            <summary class="month-summary">
+              <div>
+                <div class="month-title">${escapeHtml(formatMonthLabel(group.key))}</div>
+                <div class="month-meta">${group.items.length} registro(s) • Total ${minutesToTime(group.worked)}</div>
               </div>
-            </div>
-            <div class="history-times">
-              <span class="time-pill">E: ${item.entrada || '--:--'}</span>
-              <span class="time-pill">SA: ${item.almocoSaida || '--:--'}</span>
-              <span class="time-pill">RA: ${item.almocoRetorno || '--:--'}</span>
-              <span class="time-pill">S: ${item.saida || '--:--'}</span>
-            </div>
-            ${item.obs ? `<div class="history-note">"${String(item.obs).replace(/</g, '&lt;')}"</div>` : ''}
-            <div class="history-footer">
-              <span style="color: var(--text-secondary);">Total trabalhado</span>
-              <strong>${minutesToTime(item.worked || 0)}</strong>
-            </div>`;
-          card.querySelector(`[data-del="${item.id}"]`).addEventListener('click', () => {
-            saveHistory(loadHistory().filter(r => r.id !== item.id));
-            renderHistory();
-            showToast('Registro removido');
+              <span class="${saldoClass}">${minutesToTime(group.saldo, true)}</span>
+            </summary>
+            <div class="month-items">${itemsHtml}</div>`;
+
+          details.querySelectorAll('[data-del]').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+              e.preventDefault();
+              const id = btn.dataset.del;
+              saveHistory(loadHistory().filter(r => String(r.id) !== String(id)));
+              renderHistory();
+              showToast('Registro removido');
+            });
           });
-          container.appendChild(card);
+
+          container.appendChild(details);
         });
       }
 
+      monthFilterEl.addEventListener('change', renderHistory);
+
       document.getElementById('btnLimparHistorico').addEventListener('click', () => {
-        if (loadHistory().length === 0) {
-          showToast('O histórico já está vazio.');
-          return;
-        }
+        if (loadHistory().length === 0) { showToast('O histórico já está vazio.'); return; }
         showConfirm('Limpar histórico', 'Deseja apagar todos os registros salvos? Faça um backup JSON antes se precisar.', () => {
           saveHistory([]);
           renderHistory();
@@ -1120,25 +1124,19 @@
         });
       });
 
-      /* Exportar JSON */
       document.getElementById('btnExportJSON').addEventListener('click', () => {
-        const list = loadHistory();
-        if (list.length === 0) {
-          showToast('Nenhum registro para exportar.');
-          return;
-        }
+        const list = getFilteredHistory();
+        if (list.length === 0) { showToast('Nenhum registro para exportar.'); return; }
+        const suffix = monthFilterEl.value === 'all' ? getTodayISO() : monthFilterEl.value;
         const payload = { app: 'CalcHoras', version: 1, exportedAt: new Date().toISOString(), records: list };
-        downloadFile(JSON.stringify(payload, null, 2), `calchoras-backup-${getTodayISO()}.json`, 'application/json');
+        downloadFile(JSON.stringify(payload, null, 2), `calchoras-backup-${suffix}.json`, 'application/json');
         showToast('Backup JSON exportado!');
       });
 
-      /* Exportar CSV */
       document.getElementById('btnExportCSV').addEventListener('click', () => {
-        const list = loadHistory();
-        if (list.length === 0) {
-          showToast('Nenhum registro para exportar.');
-          return;
-        }
+        const list = getFilteredHistory();
+        if (list.length === 0) { showToast('Nenhum registro para exportar.'); return; }
+        const suffix = monthFilterEl.value === 'all' ? getTodayISO() : monthFilterEl.value;
         const esc = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
         const header = ['Data', 'Entrada', 'Saida Almoco', 'Retorno Almoco', 'Saida', 'Intervalo', 'Total Trabalhado', 'Meta', 'Saldo', 'Observacao'];
         const rows = list.map(r => [
@@ -1146,18 +1144,12 @@
           minutesToTime(r.interval || 0), minutesToTime(r.worked || 0),
           minutesToTime(r.meta || 0), minutesToTime(r.saldo || 0, true), r.obs || ''
         ].map(esc).join(';'));
-        const csv = '\uFEFF' + [header.map(esc).join(';'), ...rows].join('\r\n');
-        downloadFile(csv, `calchoras-historico-${getTodayISO()}.csv`, 'text/csv;charset=utf-8;');
+        downloadFile('\uFEFF' + [header.map(esc).join(';'), ...rows].join('\r\n'), `calchoras-historico-${suffix}.csv`, 'text/csv;charset=utf-8;');
         showToast('Histórico CSV exportado!');
       });
 
-      /* Importar JSON */
       const importInput = document.getElementById('importFileInput');
-      document.getElementById('btnImportJSON').addEventListener('click', () => {
-        importInput.value = '';
-        importInput.click();
-      });
-
+      document.getElementById('btnImportJSON').addEventListener('click', () => { importInput.value = ''; importInput.click(); });
       importInput.addEventListener('change', (e) => {
         const file = e.target.files && e.target.files[0];
         if (!file) return;
@@ -1166,21 +1158,17 @@
           try {
             const parsed = JSON.parse(String(reader.result));
             const records = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.records) ? parsed.records : null);
-            if (!records) {
-              showToast('Arquivo JSON inválido.');
-              return;
-            }
-            saveHistory(records);
+            if (!records) { showToast('Arquivo JSON inválido.'); return; }
+            const clean = normalizeRecords(records);
+            saveHistory(clean);
+            monthFilterEl.value = 'all';
             renderHistory();
-            showToast(`${records.length} registro(s) importado(s)!`);
-          } catch (err) {
-            showToast('Não foi possível ler o arquivo JSON.');
-          }
+            showToast(`${clean.length} registro(s) importado(s)!`);
+          } catch (err) { showToast('Não foi possível ler o arquivo JSON.'); }
         };
         reader.readAsText(file, 'utf-8');
       });
 
-      /* Inicialização */
       calculatePonto();
       renderCalcRows();
       calculateSum();
@@ -1189,3 +1177,4 @@
   </script>
 </body>
 </html>
+```
